@@ -117,7 +117,10 @@ export function describe(st, pos) {
   return p.join(' · ');
 }
 
-const clock = (t) => { const [m, s] = String(t || '0:0').split(':').map(Number); return (m || 0) * 60 + (s || 0); };
+const clock = (t) => {
+  if (t && typeof t === 'object') return ((t.minute || 0) + (t.injuryMinute || 0)) * 60 + (t.second || 0);
+  const [m, s] = String(t || '0:0').split(':').map(Number); return (m || 0) * 60 + (s || 0);
+};
 const phaseRank = { FIRST_HALF: 1, SECOND_HALF: 2, EXTRA_TIME_FIRST_HALF: 3, EXTRA_TIME_SECOND_HALF: 4, PENALTY: 5 };
 const evOrder = (a, b) => (a.timestamp && b.timestamp ? a.timestamp.localeCompare(b.timestamp)
   : (phaseRank[a.phase] || 0) - (phaseRank[b.phase] || 0) || clock(a.time) - clock(b.time));
@@ -134,7 +137,7 @@ export function timeline(events, starters, scorers = [], rosters = starters) {
   const get = (id) => (info[id] ||= { on: null, off: null, conceded: 0, ownGoals: 0, sentOff: false });
   for (const t of teams) for (const id of on[t]) get(id).on = 0;
   const ownIds = new Set(scorers.filter((s) => s.goalType === 'OWN').map((s) => String(s.player?.id)));
-  const minuteOf = (e) => Math.floor(clock(e.time) / 60) + 1;
+  const minuteOf = (e) => (e.time && typeof e.time === 'object' ? (e.time.minute || 0) + (e.time.injuryMinute || 0) : Math.floor(clock(e.time) / 60) + 1);
   for (const e of [...(events || [])].sort(evOrder)) {
     const a = e.primaryActor, b = e.secondaryActor;
     const aId = pid(a), bId = pid(b);

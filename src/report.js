@@ -2,7 +2,8 @@
 import { COMP, plClub, matchPlayer, readStats, scorePlayer, describe, timeline, scoreManager, rank } from './core.js';
 
 const UEFA_POS = { GOALKEEPER: 1, DEFENDER: 2, MIDFIELDER: 3, FORWARD: 4 };
-const shortName = (p) => p?.clubShirtName || String(p?.internationalName || '').split(' ').slice(-1)[0];
+const tidy = (n) => (n && n === n.toUpperCase() && n.length > 3 ? n.charAt(0) + n.slice(1).toLowerCase() : n);
+const shortName = (p) => tidy(p?.clubShirtName || String(p?.internationalName || '').split(' ').slice(-1)[0]);
 const minuteLabel = (t) => (t ? `${t.minute}${t.injuryMinute ? '+' + t.injuryMinute : ''}′` : '');
 
 function matchSummary(m, homePl, awayPl) {
@@ -36,6 +37,7 @@ export function buildReport({ week, gw, details, bootstrap, managers, picks, now
     if (!homePl && !awayPl) continue;
     const sum = matchSummary(m, homePl, awayPl);
     matches.push(sum);
+    for (const pl of [homePl, awayPl]) if (pl) clubsPlayed.add(pl.id);
     const started = sum.kickoff && sum.kickoff <= now;
     if (!started || !d.lineups) continue;
     const L = { home: d.lineups.homeTeam, away: d.lineups.awayTeam };

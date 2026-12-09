@@ -55,6 +55,13 @@ test('timeline: goals conceded only count while on the pitch', () => {
   assert.equal(tl['900'].conceded, 1);
 });
 
+test('timeline: event time can be an object', () => {
+  const ev = [{ type: 'SUBSTITUTION', timestamp: 't1', time: { minute: 73, second: 12 }, primaryActor: { person: { id: '1' } }, secondaryActor: { person: { id: '2' } } }];
+  const tl = timeline(ev, { A: ['1'], B: ['9'] }, [], { A: ['1', '2'], B: ['9'] });
+  assert.equal(tl['1'].off, 73);
+  assert.equal(tl['2'].on, 73);
+});
+
 test('timeline: own goals count against the scorer and for the other side', () => {
   const ev = [{ type: 'GOAL', time: '91:56', timestamp: 't1', primaryActor: { person: { id: '5' }, team: { id: 'B' } } }];
   const tl = timeline(ev, { A: ['1'], B: ['5'] }, [{ goalType: 'OWN', player: { id: '5' } }]);

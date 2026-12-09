@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suze u Europi</title>
+<meta name="description" content="FPL bodovi za europske utakmice PL klubova, liga Suze.">
+<meta name="theme-color" content="#040a2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 27'%3E%3Cpath d='M12 1.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z' fill='%23dfe5f2'/%3E%3Cpath d='M20.5 14c-1.7 2.7-3.1 4.8-3.1 6.8a3.1 3.1 0 0 0 6.2 0c0-2-1.4-4.1-3.1-6.8z' fill='%235fd0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,700;1,800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>SUZE U EUROPI</h1>
+  <p id="week">&nbsp;</p>
+  <nav>
+    <button id="prev" type="button" aria-label="Prethodni tjedan">‹ Prethodni</button>
+    <button id="all" type="button" class="primary" disabled>Preuzmi sve slike</button>
+    <button id="next" type="button" aria-label="Sljedeći tjedan">Sljedeći ›</button>
+  </nav>
+  <p id="status" role="status">Učitavam…</p>
+</header>
+<main id="cards"></main>
+<section id="full" hidden>
+  <h2>Cijela tablica</h2>
+  <div class="scroll"><table><thead><tr><th>#</th><th>Menadžer</th><th>Momčad</th><th>Kapetan</th><th>Igralo</th><th>Bod</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<footer>
+  <p>Bodovi se računaju po FPL pravilima iz UEFA-ine statistike, bez bonus bodova. Obrambeni doprinos je procjena. Računa se prvih 11 i kapetan iz zadnjeg FPL kola prije europskog tjedna.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

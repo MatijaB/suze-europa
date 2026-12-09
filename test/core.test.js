@@ -70,11 +70,11 @@ test('timeline: own goals count against the scorer and for the other side', () =
   assert.equal(tl['1'].conceded, 0);
 });
 
-test('scoreManager: captain doubles, vice steps in, bench does not count', () => {
+test('scoreManager: captain doubles, vice is ignored, bench does not count', () => {
   const pts = new Map([[1, { points: 6, minutes: 90 }], [2, { points: 5, minutes: 90 }], [3, { points: 9, minutes: 90 }]]);
   const p = (element, position, c, v) => ({ element, position, is_captain: !!c, is_vice_captain: !!v });
   assert.equal(scoreManager({ picks: [p(1, 1, true), p(2, 2, false, true), p(3, 12)] }, pts).points, 17);
-  assert.equal(scoreManager({ picks: [p(99, 1, true), p(2, 2, false, true), p(1, 3)] }, pts).points, 16);
+  assert.equal(scoreManager({ picks: [p(99, 1, true), p(2, 2, false, true), p(1, 3)] }, pts).points, 11);
   assert.equal(scoreManager({ active_chip: 'bboost', picks: [p(1, 1, true), p(3, 12)] }, pts).points, 21);
   assert.equal(scoreManager({ active_chip: '3xc', picks: [p(1, 1, true)] }, pts).points, 18);
   assert.equal(scoreManager({ picks: [p(1, 1, true), p(2, 2), p(3, 12)] }, pts).played, 3);
@@ -105,10 +105,10 @@ test('buildReport end to end on the Arsenal v Dortmund fixture', () => {
   assert.equal(by['Kepa'].points, 3);
   assert.equal(by['Gyökeres'].owners, 2);
   assert.equal(by['Gyökeres'].captains, 1);
-  // Ana: Gyökeres (C) 12 + Madueke 5. Bruno: Haaland (C) did not play, vice Gyökeres 12 + Kepa 3. Cvita has no picks.
-  assert.deepEqual(r.table.map((m) => [m.name, m.points, m.rank]), [['Ana', 17, 1], ['Bruno', 15, 2]]);
-  assert.equal(r.table[1].armband.name, 'Gyökeres');
-  assert.equal(r.summary.bestCaptain.count, 2);
+  // Ana: Gyökeres (C) 12 + Madueke 5. Bruno: Haaland (C) did not play, no vice takeover: Gyökeres 6 + Kepa 3. Cvita has no picks.
+  assert.deepEqual(r.table.map((m) => [m.name, m.points, m.rank]), [['Ana', 17, 1], ['Bruno', 9, 2]]);
+  assert.equal(r.table[1].armband, null);
+  assert.equal(r.summary.bestCaptain.count, 1);
   assert.deepEqual(r.minutes.bench.map((p) => p.name), ['Saliba']);
   assert.deepEqual(r.minutes.short.map((p) => p.name), ['Eze']);
   assert.equal(r.minutes.flags[0].name, 'Saka');

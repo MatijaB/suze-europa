@@ -165,10 +165,10 @@ export function scoreManager(picks, pts) {
   const list = picks?.picks || [];
   const bb = picks?.active_chip === 'bboost';
   const starters = list.filter((p) => bb || p.position <= 11);
-  const cap = list.find((p) => p.is_captain), vice = list.find((p) => p.is_vice_captain);
+  const cap = list.find((p) => p.is_captain);
   const mult = picks?.active_chip === '3xc' ? 3 : 2;
   const played = (p) => p && (pts.get(p.element)?.minutes || 0) > 0;
-  const armband = played(cap) ? cap : played(vice) ? vice : null;
+  const armband = played(cap) ? cap : null; // vice-captains are ignored on purpose
   let total = 0;
   const contrib = [];
   for (const p of starters) {

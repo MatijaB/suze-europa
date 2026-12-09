@@ -21,5 +21,5 @@ squad, and draws phone-sized cards for WhatsApp. Croatian copy, 2000s European-n
 - No bonus points, UEFA has nothing like BPS.
 - Defensive contribution is an estimate from UEFA's clearances, blocks, tackles and recoveries (no interceptions stat).
 - Goals conceded and clean sheets only count while the player was on the pitch, worked out from the event feed.
-- Manager score: starting XI from the FPL picks, captain doubled (tripled on triple captain), vice-captain takes over if the captain did not play in Europe, bench counts only on bench boost. No auto-subs.
+- Manager score: starting XI from the FPL picks, captain doubled (tripled on triple captain) only if he played in Europe, vice-captains are ignored, bench counts only on bench boost. No auto-subs.
 - Positions come from FPL, not UEFA.

@@ -14,7 +14,7 @@ main { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; paddi
 figure { margin: 0; width: min(540px, 100%); }
 figure canvas { width: 100%; height: auto; display: block; }
 figcaption { display: flex; justify-content: flex-end; padding-top: 6px; }
-section { max-width: 1104px; margin: 8px auto 0; padding: 0 16px; }
+section { max-width: 1104px; margin: 8px auto 0; padding: 0 16px 32px; }
 h2 { font-style: italic; font-weight: 800; letter-spacing: 1px; margin: 16px 0 8px; }
 .scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
@@ -22,4 +22,3 @@ th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(159,
 th { color: #9fd8ff; font-size: 16px; letter-spacing: 1.5px; }
 td:last-child, th:last-child, td:nth-last-child(2), th:nth-last-child(2) { text-align: right; }
 td a { color: #fff; }
-footer { max-width: 1104px; margin: 24px auto; padding: 0 16px 32px; color: #c5cde0; font-size: 17px; }

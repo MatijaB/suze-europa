@@ -2,7 +2,7 @@
 import { COMP, plClub, matchPlayer, readStats, scorePlayer, describe, timeline, scoreManager, rank } from './core.js';
 
 const UEFA_POS = { GOALKEEPER: 1, DEFENDER: 2, MIDFIELDER: 3, FORWARD: 4 };
-const tidy = (n) => (n && n === n.toUpperCase() && n.length > 3 ? n.charAt(0) + n.slice(1).toLowerCase() : n);
+const tidy = (n) => (n && n === n.toUpperCase() && n.length > 3 ? n.toLowerCase().replace(/(^|[\s.\-'])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()) : n);
 const shortName = (p) => tidy(p?.clubShirtName || String(p?.internationalName || '').split(' ').slice(-1)[0]);
 const minuteLabel = (t) => (t ? `${t.minute}${t.injuryMinute ? '+' + t.injuryMinute : ''}′` : '');
 

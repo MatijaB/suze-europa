@@ -115,6 +115,16 @@ test('buildReport end to end on the Arsenal v Dortmund fixture', () => {
   assert.equal(r.unmatched.length, 0);
 });
 
+test('shouty UEFA shirt names are title-cased word by word', () => {
+  const m = { ...F.match, playerEvents: { scorers: [
+    { goalType: 'SCORED', teamId: '52758', player: { id: '1', clubShirtName: 'YAN DIOMANDE' }, time: { minute: 4 } },
+    { goalType: 'SCORED', teamId: '52758', player: { id: '2', clubShirtName: 'G.RAMOS' }, time: { minute: 9 } },
+    { goalType: 'SCORED', teamId: '52758', player: { id: '3', clubShirtName: 'Ødegaard' }, time: { minute: 13 } }
+  ] } };
+  const r = buildReport({ week: weekOf('2026-11-24'), gw: 12, now: '2026-11-27T10:00:00Z', bootstrap: F.bootstrap, managers: [], picks: [], details: [{ match: m, lineups: null, stats: null, events: [] }] });
+  assert.deepEqual(r.matches[0].scorers.map((s) => s.name), ['Yan Diomande', 'G.Ramos', 'Ødegaard']);
+});
+
 test('buildReport copes with a match that has no stats feed', () => {
   const r = buildReport({
     week: weekOf('2026-11-24'), gw: 12, now: '2026-11-27T10:00:00Z', bootstrap: F.bootstrap, managers: F.managers, picks: F.picks,
